@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | MA AERO</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/png" href="logos/MA AERO logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+
+<body class="about-page">
+
+    <!-- Hero & Home Navigation -->
+    <section class="about-hero">
+    <video class="hero-bg-video" autoplay muted loop playsinline>
+        <source src="videos/takeoff.mp4" type="video/mp4">
+    </video>
+
+    <nav>
+        <a href="index.html" class="logo-link">
+            <img src="logos/MA AERO logo.png" alt="logo">
+        </a>
+
+        <div class="nav-links" id="navLinks">
+            <i class="fa fa-times" onclick="closeMenu()"></i>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html" class="active-link">About</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+
+        <i class="fa fa-bars" onclick="openMenu()"></i>
+    </nav>
+
+    <div class="about-hero-inner">
+        <h1>IN THE WORLD OF AVIATION<br>SAFETY IS THE WIND BENEATH WINGS</h1>
+    </div>
+</section>
+    <!-- Who We Are + Layered Collage -->
+    <section class="who-we-are-section">
+        <div class="who-container">
+            <div class="who-text">
+                <span class="who-eyebrow">Who we are</span>
+                <h2>Crafting Solutions,<br>Building Trust.</h2>
+                <p>
+                    <strong>MA AERO CO.</strong> is a prominent company specializing in the sale and management of aviation spare parts, engines, and auxiliary power units (APUs), as well as providing comprehensive repair management, exchange, leasing, and global logistics services under one management structure.
+                </p>
+            </div>
+
+            <div class="who-collage">
+                <img src="photos/repair1.jpg" alt="Aircraft turbine and repair management" class="collage-main">
+                <img src="photos/airplane.jpg" alt="Commercial aircraft operations" class="collage-top-right">
+                <img src="photos/transportation.jpg" alt="Global aviation logistics" class="collage-bottom-left">
+            </div>
+        </div>
+    </section>
+
+<!-- Full-Width Aircraft Video Strip -->
+<section class="full-aircraft-banner">
+    <video autoplay muted loop playsinline>
+        <source src="videos/skyfly.mp4" type="video/mp4">
+    </video>
+</section>
+    <!-- Our Story & One-Stop Vision -->
+    <section class="our-story-section">
+        <div class="story-container">
+            <h2>Our Story</h2>
+            <p>
+                From vision to victory, every step counts. MA AERO CO. proposes comprehensive solutions that combine customer requirement needs under one management structure—giving airlines, MRO facilities, and aviation operators a single, dependable partner from initial quote to final delivery.
+            </p>
+            <p>
+                We supply a broad spectrum of airframe parts essential for the upkeep and repair of various aircraft models, including structural components, landing gear parts, and control surfaces, alongside avionics systems and cabin interior components.
+            </p>
+            <p>
+                <strong>Consumables and Expendables:</strong> We maintain a wide array of consumable and expendable parts—such as filters, gaskets, seals, and fasteners—to support routine maintenance and reduce turnaround times.
+            </p>
+            <p>
+                <strong>Commercial Aircraft Engines &amp; APUs:</strong> MA AERO specializes in the sale, exchange, loan, and lease of commercial aircraft engines, engine stands, and APUs from leading manufacturers, collaborating with certified MRO facilities to keep fleets flying safely and efficiently.
+            </p>
+        </div>
+    </section>
+
+    <!-- Why Clients Choose Us (Tabs + Merged Capabilities) -->
+    <section class="why-choose-section" id="services">
+        <div class="why-container">
+            <h2>Why clients choose us</h2>
+
+            <div class="why-tabs" role="tablist">
+                <button type="button" class="why-tab active" data-tab="quality" onclick="switchWhyTab('quality', this)">
+                    <i class="fa fa-shield"></i>
+                    <span>QUALITY</span>
+                </button>
+                <button type="button" class="why-tab" data-tab="delivery" onclick="switchWhyTab('delivery', this)">
+                    <i class="fa fa-truck"></i>
+                    <span>DELIVERY ON TIME</span>
+                </button>
+                <button type="button" class="why-tab" data-tab="flexible" onclick="switchWhyTab('flexible', this)">
+                    <i class="fa fa-calendar-check-o"></i>
+                    <span>FLEXIBLE SOLUTIONS</span>
+                </button>
+            </div>
+
+            <div class="why-tab-panel" id="why-tab-content">
+                All products sold and managed by MA AERO meet stringent aviation quality standards with full traceability and certified documentation.
+            </div>
+
+            <div class="capabilities-accordion">
+                <div class="capability-row">
+                    <div class="capability-header" onclick="toggleCapability(this)">
+                        <span>EXCHANGE</span>
+                        <span class="cap-toggle">+</span>
+                    </div>
+                    <div class="capability-body">
+                        Exchange worn-out or unserviceable aircraft components for pristine, ready-to-use parts to minimize downtime and keep your fleet moving.
+                    </div>
+                </div>
+
+                <div class="capability-row">
+                    <div class="capability-header" onclick="toggleCapability(this)">
+                        <span>OUTRIGHT SALES</span>
+                        <span class="cap-toggle">+</span>
+                    </div>
+                    <div class="capability-body">
+                        Acquire airworthy spare parts, APUs, and engine components for immediate integration with competitive pricing and reliable traceability.
+                    </div>
+                </div>
+
+                <div class="capability-row">
+                    <div class="capability-header" onclick="toggleCapability(this)">
+                        <span>LOAN &amp; LEASE</span>
+                        <span class="cap-toggle">+</span>
+                    </div>
+                    <div class="capability-body">
+                        Flexible loan and lease programs covering essential aircraft components, engine stands, APUs, and engines to support fleet readiness.
+                    </div>
+                </div>
+
+                <div class="capability-row">
+                    <div class="capability-header" onclick="toggleCapability(this)">
+                        <span>REPAIR MANAGEMENT</span>
+                        <span class="cap-toggle">+</span>
+                    </div>
+                    <div class="capability-body">
+                        End-to-end repair management through qualified repair stations, backed by warranty oversight and clear cost/turnaround tracking.
+                    </div>
+                </div>
+
+                <div class="capability-row">
+                    <div class="capability-header" onclick="toggleCapability(this)">
+                        <span>CONSIGNMENT &amp; SURPLUS STOCK SALES</span>
+                        <span class="cap-toggle">+</span>
+                    </div>
+                    <div class="capability-body">
+                        Streamline inventory management and maximize asset return by consigning or acquiring surplus stock across global aviation markets.
+                    </div>
+                </div>
+
+                <div class="capability-row">
+                    <div class="capability-header" onclick="toggleCapability(this)">
+                        <span>LOGISTICS</span>
+                        <span class="cap-toggle">+</span>
+                    </div>
+                    <div class="capability-body">
+                        Global air, ocean, inland, and AOG logistics coordination engineered for speed, compliance, and on-time delivery worldwide.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Site Footer -->
+    <footer class="site-footer" id="contact">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <div class="footer-logo">
+                    <img src="logos/MA AERO logo.png" alt="MA AERO">
+                </div>
+
+                <hr class="footer-divider">
+
+                <div class="footer-certifications">
+                    <svg class="cert-badge" viewBox="0 0 110 115" xmlns="http://www.w3.org/2000/svg" aria-label="ISO 9001:2015">
+                        <g fill="none" stroke="#00529B" stroke-width="2">
+                            <circle cx="55" cy="46" r="38" />
+                            <ellipse cx="55" cy="46" rx="22" ry="38" />
+                            <ellipse cx="55" cy="46" rx="10" ry="38" />
+                            <line x1="17" y1="46" x2="93" y2="46" />
+                            <path d="M 22 28 Q 55 36 88 28" />
+                            <path d="M 22 64 Q 55 56 88 64" />
+                        </g>
+                        <rect x="8" y="31" width="94" height="30" fill="#B8C4CC" />
+                        <text x="55" y="54" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="27" fill="#00529B" letter-spacing="1">ISO</text>
+                        <text x="55" y="106" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" fill="#00529B" letter-spacing="0.5">9001:2015</text>
+                    </svg>
+
+                    <svg class="cert-badge" viewBox="0 0 120 95" xmlns="http://www.w3.org/2000/svg" aria-label="ILS">
+                        <g fill="none" stroke="#008FD5" stroke-width="1.8">
+                            <circle cx="38" cy="24" r="14" />
+                            <ellipse cx="38" cy="24" rx="7" ry="14" />
+                            <line x1="24" y1="24" x2="52" y2="24" />
+                            <path d="M 26 17 Q 38 20 50 17" />
+                            <path d="M 26 31 Q 38 28 50 31" />
+                        </g>
+                        <text x="16" y="82" font-family="Arial Black, Arial, sans-serif" font-style="italic" font-weight="900" font-size="46" fill="#008FD5" letter-spacing="-2">ILS</text>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="footer-links-wrapper">
+                <div class="footer-col">
+                    <a href="index.html">Home</a>
+                    <a href="about.html">About Us</a>
+                    <a href="index.html#services">Services</a>
+                    <a href="#contact">Contact</a>
+                </div>
+
+                <div class="footer-col">
+                    <a href="#terms">Terms and conditions</a>
+                    <a href="#exchange">Exchange agreement</a>
+                    <a href="#certificates">Certificates</a>
+                    <a href="#eula">End user agreement</a>
+                </div>
+
+                <div class="footer-col">
+                    <a href="https://facebook.com" target="_blank" rel="noopener">Facebook</a>
+                    <a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a>
+                    <a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a>
+                </div>
+
+                <div class="footer-col footer-contact">
+                    <p>Tel. +1 786 708 0783</p>
+                    <p>MA AERO CO.</p>
+                    <p>3001 SW 10th street</p>
+                    <p>Pompano Beach, FL 33069</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 MA AERO CO.</p>
+        </div>
+    </footer>    
+    <script src="script2.js"></script>
+</body>
+
+</html>

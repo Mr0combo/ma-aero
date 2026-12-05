@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MA AERO</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/png" href="logos/MA AERO logo.png">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+
+<body>
+    
+<section class="header">
+ <video class="hero-video" autoplay muted loop playsinline>
+    <source src="videos/home.mp4" type="video/mp4">
+</video>
+    <div class="hero-overlay"></div>
+        <nav>
+               <a href="index.html" class="logo-link"><img src="logos/MA AERO logo.png" alt="logo"></a>
+                   <div class="nav-links" id="navLinks">
+                           <i class="fa fa-times" onclick="closeMenu()"></i>
+                             <ul>
+                                 <li><a href="index.html" class="active-link">Home</a></li>
+                                 <li><a href="about.html">About</a></li>
+                                 <li><a href="services.html">Services</a></li>
+                                 <li><a href="contact.html">Contact</a></li>
+                             </ul>
+                     </div>
+                               <i class="fa fa-bars" onclick="openMenu()"></i>
+            </nav>
+
+        <div class="text-box">
+            <h1>PARTS YOU CAN TRUST, FLIGHTS YOU CAN COUNT ON</h1>
+            <br>
+            <p>MA AERO CO. is a prominent company specializing in the sale and management of aviation spare parts, engines, and auxiliary power units (APUs).</p>
+            <a href="services.html" class="hero-btn">Visit Us to Know More</a>
+        </div>
+    </section>
+    <!---company info-->
+    <section class="company-info">
+        <h1>Your Needs, Our Priority</h1>
+        <p>MA AERO offers a range of APUs for different aircraft models, ensuring clients have access to the auxiliary power solutions they need.</p>
+    </section>
+
+    <section class="service-slider">
+    <!-- Left Text Panel -->
+    <div class="slider-left">
+        <div class="slider-header">
+            <span class="slider-tag">OUR CAPABILITIES</span>
+            <span class="slider-counter" id="slider-counter">01 / 06</span>
+        </div>
+
+        <div class="slide-content-wrapper">
+            <div class="slide-text active">
+                <h2>REPAIR MANAGEMENT</h2>
+                <p>Optimize your aviation operations with our comprehensive Repair Management service, backed by robust warranties.</p>
+            </div>
+            <div class="slide-text">
+                <h2>CONSIGNMENT &amp; SURPLUS STOCK SALES</h2>
+                <p>Maximize your aviation efficiency with our Consignment and Surplus Stock services, offering seamless sale and acquisition solutions.</p>
+            </div>
+            <div class="slide-text">
+                <h2>LOGISTICS</h2>
+                <p>MA AERO is a premier logistics service provider with a robust global network meeting the challenges of today’s supply chain world.</p>
+            </div>
+            <div class="slide-text">
+                <h2>EXCHANGE</h2>
+                <p>Discover our innovative aviation service: exchange your worn-out aircraft components for pristine, ready-to-use parts with our specialized exchange services.</p>
+            </div>
+            <div class="slide-text">
+                <h2>OUTRIGHT SALES</h2>
+                <p>Explore our premier aviation solution: acquire pristine, ready-to-use aircraft components through our outright sales service.</p>
+            </div>
+            <div class="slide-text">
+                <h2>LOAN &amp; LEASE</h2>
+                <p>Elevate your aviation strategy with our versatile Loan and Lease services, covering everything from essential aircraft components, engine stands, to engines themselves.</p>
+            </div>
+        </div>
+
+        <!-- Clickable Progress Dots -->
+        <div class="slider-dots" id="slider-dots">
+            <button class="dot active" onclick="goToSlide(0)" aria-label="Slide 1"></button>
+            <button class="dot" onclick="goToSlide(1)" aria-label="Slide 2"></button>
+            <button class="dot" onclick="goToSlide(2)" aria-label="Slide 3"></button>
+            <button class="dot" onclick="goToSlide(3)" aria-label="Slide 4"></button>
+            <button class="dot" onclick="goToSlide(4)" aria-label="Slide 5"></button>
+            <button class="dot" onclick="goToSlide(5)" aria-label="Slide 6"></button>
+        </div>
+    </div>
+
+    <!-- Center Up/Down Navigation Buttons -->
+    <div class="slider-controls">
+        <button onclick="changeSlide(-1)" aria-label="Previous">&#8593;</button>
+        <button onclick="changeSlide(1)" aria-label="Next">&#8595;</button>
+    </div>
+
+    <!-- Right Image Panel -->
+    <div class="slider-right">
+        <img id="slider-img" src="photos/repair1.jpg" alt="MA AERO Service">
+        <div class="slider-img-overlay"></div>
+    </div>
+</section>
+
+    <!-- Powered By Trust Logo Carousel -->
+    <section class="trust-section">
+        <div class="trust-container">
+            <h2 class="trust-title">POWERED BY TRUST</h2>
+        </div>
+
+        <div class="logo-marquee">
+            <div class="logo-track">
+                <!-- Set 1 (Replace src paths with your local logo image files) -->
+                <div class="logo-item"><img src="logos/Etihad-airways-logo.svg" alt="Etihad Airways"></div>
+                <div class="logo-item"><img src="logos/Southwest_Airlines_logo_2014.svg" alt="Southwest Airlines"></div>
+                <div class="logo-item"><img src="logos/Nok_Air_Logo.svg" alt="Nok Air"></div>
+                <div class="logo-item"><img src="logos/Lufthansa_Logo.svg" alt="Lufthansa"></div>
+                <div class="logo-item"><img src="logos/DHL_Logo.svg" alt="DHL"></div>
+                <div class="logo-item"><img src="logos/EgyptAir_Logo.svg" alt="EgyptAir"></div>
+                <div class="logo-item"><img src="logos/Qantas_Logo.svg" alt="Qantas"></div>
+                <div class="logo-item"><img src="logos/Turkish_Logo.svg" alt="Turkish Airlines"></div>
+                <div class="logo-item"><img src="logos/Flynas_Logo.svg" alt="Flynas"></div>
+                <div class="logo-item"><img src="logos/Air_Cairo_Logo.svg" alt="Air Cairo"></div>
+
+                <!-- Set 2 (Exact duplicate for seamless infinite loop) -->
+                <div class="logo-item"><img src="logos/Etihad-airways-logo.svg" alt="Etihad Airways"></div>
+                <div class="logo-item"><img src="logos/Southwest_Airlines_logo_2014.svg" alt="Southwest Airlines"></div>
+                <div class="logo-item"><img src="logos/Nok_Air_Logo.svg" alt="Nok Air"></div>
+                <div class="logo-item"><img src="logos/Lufthansa_Logo.svg" alt="Lufthansa"></div>
+                <div class="logo-item"><img src="logos/DHL_Logo.svg" alt="DHL"></div>
+                <div class="logo-item"><img src="logos/EgyptAir_Logo.svg" alt="EgyptAir"></div>
+                <div class="logo-item"><img src="logos/Qantas_Logo.svg" alt="Qantas"></div>
+                <div class="logo-item"><img src="logos/Turkish_Logo.svg" alt="Turkish Airlines"></div>
+                <div class="logo-item"><img src="logos/Flynas_Logo.svg" alt="Flynas"></div>
+                <div class="logo-item"><img src="logos/Air_Cairo_Logo.svg" alt="Air Cairo"></div>
+                
+            </div>
+        </div>
+    </section>
+
+<!-- Footer Section -->
+    <footer class="site-footer">
+        <div class="footer-container">
+            <!-- Left Column: Brand Logo + Divider + Certifications -->
+            <div class="footer-brand">
+                <div class="footer-logo">
+                    <img src="logos/MA AERO logo.png" alt="MA AERO">
+                </div>
+
+                <hr class="footer-divider">
+
+                <div class="footer-certifications">
+                    <!-- ISO 9001:2015 Badge SVG -->
+                    <svg class="cert-badge" viewBox="0 0 110 115" xmlns="http://www.w3.org/2000/svg" aria-label="ISO 9001:2015">
+                        <g fill="none" stroke="#00529B" stroke-width="2">
+                            <circle cx="55" cy="46" r="38" />
+                            <ellipse cx="55" cy="46" rx="22" ry="38" />
+                            <ellipse cx="55" cy="46" rx="10" ry="38" />
+                            <line x1="17" y1="46" x2="93" y2="46" />
+                            <path d="M 22 28 Q 55 36 88 28" />
+                            <path d="M 22 64 Q 55 56 88 64" />
+                        </g>
+                        <rect x="8" y="31" width="94" height="30" fill="#B8C4CC" />
+                        <text x="55" y="54" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="27" fill="#00529B" letter-spacing="1">ISO</text>
+                        <text x="55" y="106" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" fill="#00529B" letter-spacing="0.5">9001:2015</text>
+                    </svg>
+
+                    <!-- ILS Badge SVG -->
+                    <svg class="cert-badge" viewBox="0 0 120 95" xmlns="http://www.w3.org/2000/svg" aria-label="ILS">
+                        <g fill="none" stroke="#008FD5" stroke-width="1.8">
+                            <circle cx="38" cy="24" r="14" />
+                            <ellipse cx="38" cy="24" rx="7" ry="14" />
+                            <line x1="24" y1="24" x2="52" y2="24" />
+                            <path d="M 26 17 Q 38 20 50 17" />
+                            <path d="M 26 31 Q 38 28 50 31" />
+                        </g>
+                        <text x="16" y="82" font-family="Arial Black, Arial, sans-serif" font-style="italic" font-weight="900" font-size="46" fill="#008FD5" letter-spacing="-2">ILS</text>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Right Columns: Links & Contact Info -->
+            <div class="footer-links-wrapper">
+                <div class="footer-col">
+                    <a href="index.html">Home</a>
+                    <a href="about.html">About Us</a>  
+                    <a href="#services">Services</a>
+                    <a href="#contact">Contact</a>
+                </div>
+
+                <div class="footer-col">
+                    <a href="#terms">Terms and conditions</a>
+                    <a href="#exchange">Exchange agreement</a>
+                    <a href="#certificates">Certificates</a>
+                    <a href="#eula">End user agreement</a>
+                </div>
+
+                <div class="footer-col">
+                    <a href="https://facebook.com" target="_blank" rel="noopener">Facebook</a>
+                    <a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a>
+                    <a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a>
+                </div>
+
+                <div class="footer-col footer-contact">
+                    <p>Tel. +1 786 708 0783</p>
+                    <p>MA AERO CO.</p>
+                    <p>3001 SW 10th street</p>
+                    <p>Pompano Beach, FL 33069</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Copyright -->
+        <div class="footer-bottom">
+            <p>&copy; 2026 MA AERO CO.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,6 @@
+node_modules/
+.env
+quotes.db
+quotes.db-journal
+quotes.db-wal
+quotes.db-shm
