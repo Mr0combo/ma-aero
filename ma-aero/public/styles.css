@@ -1829,3 +1829,147 @@ nav .fa {
         gap: 0;
     }
 }
+/* ================= TERMS & CONDITIONS PAGE ================= */
+.terms-container {
+    max-width: 980px;
+}
+
+.terms-header-card,
+.terms-card {
+    background: #ffffff;
+    border-radius: 6px;
+    padding: 36px 40px;
+    box-shadow: 0 12px 32px rgba(8, 17, 31, 0.08);
+    margin-bottom: 26px;
+}
+
+.terms-brand-row {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+}
+
+.terms-brand-logo {
+    height: 68px;
+    width: auto;
+    background: #0b1623;
+    padding: 10px 14px;
+    border-radius: 6px;
+}
+
+.terms-header-card h2 {
+    font-size: 24px;
+    color: #0b1623;
+    margin-bottom: 4px;
+}
+
+.terms-effective {
+    font-size: 13.5px;
+    color: #64748b;
+}
+
+.terms-jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 16px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.terms-jump a {
+    display: inline-block;
+    text-decoration: none;
+    background: #0b1623;
+    color: #41ec41;
+    padding: 8px 16px;
+    border-radius: 4px;
+    font-size: 13.5px;
+    font-weight: 600;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.terms-jump a:hover {
+    background: #41ec41;
+    color: #08111f;
+}
+
+.terms-eyebrow {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #166534;
+    background: #dcfce7;
+    padding: 4px 10px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+}
+
+.terms-card h2 {
+    font-size: 26px;
+    color: #0b1623;
+    margin-bottom: 14px;
+}
+
+.terms-intro {
+    font-size: 14.5px;
+    line-height: 1.75;
+    color: #334155;
+    margin-bottom: 14px;
+}
+
+.terms-clauses {
+    padding-left: 22px;
+    margin-top: 18px;
+}
+
+.terms-clauses > li {
+    font-size: 14.5px;
+    line-height: 1.75;
+    color: #334155;
+    margin-bottom: 16px;
+}
+
+.terms-clauses > li strong {
+    color: #0b1623;
+}
+
+.terms-sublist {
+    margin: 10px 0 6px 20px;
+}
+
+.terms-sublist li {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #475569;
+    margin-bottom: 6px;
+}
+
+.terms-block {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid #f1f5f9;
+}
+
+.terms-block h3 {
+    font-size: 17px;
+    color: #0b1623;
+    margin-bottom: 8px;
+}
+
+.terms-block p {
+    font-size: 14.5px;
+    line-height: 1.75;
+    color: #334155;
+    margin-bottom: 8px;
+}
+
+@media (max-width: 600px) {
+    .terms-header-card,
+    .terms-card {
+        padding: 24px 20px;
+    }
+}
