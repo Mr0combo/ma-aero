@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | MA AERO</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/png" href="logos/MA AERO logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+
+<body class="about-page portal-page">
+
+    <section class="about-hero portal-hero portal-hero-compact">
+        <video class="hero-bg-video" autoplay muted loop playsinline>
+            <source src="videos/landing.mp4" type="video/mp4">
+        </video>
+
+        <nav>
+            <a href="index.html" class="logo-link">
+                <img src="logos/MA AERO logo.png" alt="logo">
+            </a>
+
+            <div class="nav-links" id="navLinks">
+                <i class="fa fa-times" onclick="closeMenu()"></i>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="parts.html">Parts</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+
+            <i class="fa fa-bars" onclick="openMenu()"></i>
+        </nav>
+
+        <div class="about-hero-inner">
+            <h1>ADMIN DATA DASHBOARD</h1>
+        </div>
+    </section>
+
+    <section class="portal-section">
+        <div class="portal-container">
+            <div id="adminGate" class="empty-state hidden">
+                Admin login required to view database records.
+                <a href="login.html">Go to Login &rarr;</a>
+            </div>
+
+            <div id="adminPanel" class="hidden">
+                <!-- Summary Cards -->
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <span class="kpi-label">Total Quotes</span>
+                        <strong class="kpi-value" id="statTotalQuotes">0</strong>
+                    </div>
+                    <div class="kpi-card">
+                        <span class="kpi-label">Pending (New)</span>
+                        <strong class="kpi-value" id="statNewQuotes">0</strong>
+                    </div>
+                    <div class="kpi-card">
+                        <span class="kpi-label">Parts in Catalog</span>
+                        <strong class="kpi-value" id="statTotalParts">0</strong>
+                    </div>
+                    <div class="kpi-card">
+                        <span class="kpi-label">Registered Users</span>
+                        <strong class="kpi-value" id="statTotalUsers">0</strong>
+                    </div>
+                </div>
+
+                <!-- Dashboard Tabs -->
+                <div class="admin-tabs">
+                    <button type="button" class="admin-tab active" data-panel="quotesPanel">Quote Requests</button>
+                    <button type="button" class="admin-tab" data-panel="partsPanel">Parts Inventory</button>
+                    <button type="button" class="admin-tab" data-panel="usersPanel">Users</button>
+                </div>
+
+                <!-- Quotes Tab -->
+                <div id="quotesPanel" class="admin-panel-box">
+                    <div class="panel-header">
+                        <h2>Customer Quote Requests</h2>
+                        <select id="quoteStatusFilter" class="inline-select">
+                            <option value="all">All Statuses</option>
+                            <option value="new">New</option>
+                            <option value="quoted">Quoted</option>
+                            <option value="approved">Approved</option>
+                            <option value="closed">Closed</option>
+                        </select>
+                    </div>
+                    <div class="table-wrap">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Customer</th>
+                                    <th>Company</th>
+                                    <th>Type</th>
+                                    <th>Part #</th>
+                                    <th>Qty</th>
+                                    <th>Notes</th>
+                                    <th>Status</th>
+                                    <th>Date</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="quotesTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Parts Tab -->
+                <div id="partsPanel" class="admin-panel-box hidden">
+                    <h2>Add Part to Database</h2>
+                    <form id="addPartForm" class="inline-part-form">
+                        <input type="text" name="part_number" placeholder="Part Number *" required>
+                        <input type="text" name="description" placeholder="Description *" required>
+                        <select name="category" required>
+                            <option value="APU">APU</option>
+                            <option value="Engine">Engine</option>
+                            <option value="Avionics">Avionics</option>
+                            <option value="Landing Gear">Landing Gear</option>
+                            <option value="Hydraulics">Hydraulics</option>
+                            <option value="Consumables">Consumables</option>
+                        </select>
+                        <select name="condition">
+                            <option value="NEW">NEW</option>
+                            <option value="OH">OH (Overhauled)</option>
+                            <option value="SV">SV (Serviceable)</option>
+                            <option value="AR">AR (As Removed)</option>
+                        </select>
+                        <input type="number" name="stock_qty" placeholder="Qty" min="0" value="1" required>
+                        <input type="number" name="unit_price" placeholder="Price ($)" min="0" step="1" value="0" required>
+                        <button type="submit" class="form-submit">Add Part</button>
+                    </form>
+                    <p class="form-status" id="partFormStatus"></p>
+
+                    <div class="table-wrap">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Part #</th>
+                                    <th>Description</th>
+                                    <th>Category</th>
+                                    <th>Condition</th>
+                                    <th>Stock</th>
+                                    <th>Unit Price</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="partsTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Users Tab -->
+                <div id="usersPanel" class="admin-panel-box hidden">
+                    <h2>Registered Accounts</h2>
+                    <div class="table-wrap">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Company</th>
+                                    <th>Role</th>
+                                    <th>Created</th>
+                                </tr>
+                            </thead>
+                            <tbody id="usersTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Site Footer -->
+    <footer class="site-footer" id="contact">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <div class="footer-logo">
+                    <img src="logos/MA AERO logo.png" alt="MA AERO">
+                </div>
+
+                <hr class="footer-divider">
+
+                <div class="footer-certifications">
+                    <svg class="cert-badge" viewBox="0 0 110 115" xmlns="http://www.w3.org/2000/svg" aria-label="ISO 9001:2015">
+                        <g fill="none" stroke="#00529B" stroke-width="2">
+                            <circle cx="55" cy="46" r="38" />
+                            <ellipse cx="55" cy="46" rx="22" ry="38" />
+                            <ellipse cx="55" cy="46" rx="10" ry="38" />
+                            <line x1="17" y1="46" x2="93" y2="46" />
+                            <path d="M 22 28 Q 55 36 88 28" />
+                            <path d="M 22 64 Q 55 56 88 64" />
+                        </g>
+                        <rect x="8" y="31" width="94" height="30" fill="#B8C4CC" />
+                        <text x="55" y="54" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="27" fill="#00529B" letter-spacing="1">ISO</text>
+                        <text x="55" y="106" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" fill="#00529B" letter-spacing="0.5">9001:2015</text>
+                    </svg>
+
+                    <svg class="cert-badge" viewBox="0 0 120 95" xmlns="http://www.w3.org/2000/svg" aria-label="ILS">
+                        <g fill="none" stroke="#008FD5" stroke-width="1.8">
+                            <circle cx="38" cy="24" r="14" />
+                            <ellipse cx="38" cy="24" rx="7" ry="14" />
+                            <line x1="24" y1="24" x2="52" y2="24" />
+                            <path d="M 26 17 Q 38 20 50 17" />
+                            <path d="M 26 31 Q 38 28 50 31" />
+                        </g>
+                        <text x="16" y="82" font-family="Arial Black, Arial, sans-serif" font-style="italic" font-weight="900" font-size="46" fill="#008FD5" letter-spacing="-2">ILS</text>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="footer-links-wrapper">
+                <div class="footer-col">
+                    <a href="index.html">Home</a>
+                    <a href="about.html">About Us</a>
+                    <a href="services.html">Services</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+
+                <div class="footer-col">
+                    <a href="terms.html">Terms and conditions</a>
+                    <a href="terms.html#part-ii">Exchange &amp; Purchase Terms</a>
+                    <a href="terms.html#attachment-a">Certificates &amp; Traceability</a>
+                    <a href="#eula">End user agreement</a>
+                </div>
+
+                <div class="footer-col">
+                    <a href="https://facebook.com" target="_blank" rel="noopener">Facebook</a>
+                    <a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a>
+                    <a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a>
+                </div>
+
+                <div class="footer-col footer-contact">
+                    <p>Tel. +1 (305) 345-5858</p>
+                    <p>MA AERO CO.</p>
+                    <p>1012 Pine Drive</p>
+                    <p>Pompano Beach, FL 33060</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 MA AERO CO.</p>
+        </div>
+    </footer>
+
+    <script src="script2.js"></script>
+    <script src="auth-nav.js"></script>
+    <script>
+        (function () {
+            var gate = document.getElementById('adminGate');
+            var panel = document.getElementById('adminPanel');
+            var quotesBody = document.getElementById('quotesTableBody');
+            var partsBody = document.getElementById('partsTableBody');
+            var usersBody = document.getElementById('usersTableBody');
+            var statusFilter = document.getElementById('quoteStatusFilter');
+            var addPartForm = document.getElementById('addPartForm');
+            var partFormStatus = document.getElementById('partFormStatus');
+            var allQuotes = [];
+
+            function escapeHtml(str) {
+                return String(str == null ? '' : str)
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;');
+            }
+
+            // Tab switching
+            document.querySelectorAll('.admin-tab').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    document.querySelectorAll('.admin-tab').forEach(function (b) {
+                        b.classList.remove('active');
+                    });
+                    document.querySelectorAll('.admin-panel-box').forEach(function (box) {
+                        box.classList.add('hidden');
+                    });
+                    btn.classList.add('active');
+                    document.getElementById(btn.getAttribute('data-panel')).classList.remove('hidden');
+                });
+            });
+
+            function renderQuotes() {
+                var filterVal = statusFilter.value;
+                var list = allQuotes.filter(function (q) {
+                    return filterVal === 'all' || q.status === filterVal;
+                });
+
+                if (!list.length) {
+                    quotesBody.innerHTML = '<tr><td colspan="10">No quotes match this filter.</td></tr>';
+                    return;
+                }
+
+                quotesBody.innerHTML = list
+                    .map(function (q) {
+                        return (
+                            '<tr>' +
+                            '<td>#' + q.id + '</td>' +
+                            '<td>' + escapeHtml(q.name) + '<br><small>' + escapeHtml(q.email) + '</small></td>' +
+                            '<td>' + escapeHtml(q.company) + '</td>' +
+                            '<td>' + escapeHtml(q.request_type) + '</td>' +
+                            '<td><strong>' + escapeHtml(q.part_number) + '</strong><br><small>' + escapeHtml(q.part_description) + '</small></td>' +
+                            '<td>' + Number(q.quantity) + '</td>' +
+                            '<td>' + escapeHtml(q.notes || '-') + '</td>' +
+                            '<td>' +
+                            '<select class="status-select status-' + escapeHtml(q.status) + '" data-quote-id="' + q.id + '">' +
+                            ['new', 'quoted', 'approved', 'closed']
+                                .map(function (st) {
+                                    return '<option value="' + st + '"' + (q.status === st ? ' selected' : '') + '>' + st + '</option>';
+                                })
+                                .join('') +
+                            '</select>' +
+                            '</td>' +
+                            '<td><small>' + escapeHtml(q.created_at) + '</small></td>' +
+                            '<td><button type="button" class="btn-del-quote" data-id="' + q.id + '">Delete</button></td>' +
+                            '</tr>'
+                        );
+                    })
+                    .join('');
+            }
+
+            function loadAllData() {
+                Promise.all([
+                    fetch('/api/admin/overview', { credentials: 'same-origin' }).then(function (r) { return r.json(); }),
+                    fetch('/api/quotes', { credentials: 'same-origin' }).then(function (r) { return r.json(); }),
+                    fetch('/api/parts', { credentials: 'same-origin' }).then(function (r) { return r.json(); }),
+                ]).then(function (results) {
+                    var overview = results[0];
+                    allQuotes = Array.isArray(results[1]) ? results[1] : [];
+                    var parts = Array.isArray(results[2]) ? results[2] : [];
+
+                    if (overview && overview.stats) {
+                        document.getElementById('statTotalQuotes').textContent = overview.stats.totalQuotes;
+                        document.getElementById('statNewQuotes').textContent = overview.stats.newQuotes;
+                        document.getElementById('statTotalParts').textContent = overview.stats.totalParts;
+                        document.getElementById('statTotalUsers').textContent = overview.stats.totalUsers;
+                    }
+
+                    renderQuotes();
+
+                    partsBody.innerHTML = parts
+                        .map(function (p) {
+                            return (
+                                '<tr>' +
+                                '<td>#' + p.id + '</td>' +
+                                '<td><strong>' + escapeHtml(p.part_number) + '</strong></td>' +
+                                '<td>' + escapeHtml(p.description) + '</td>' +
+                                '<td>' + escapeHtml(p.category) + '</td>' +
+                                '<td>' + escapeHtml(p.condition) + '</td>' +
+                                '<td>' + Number(p.stock_qty) + '</td>' +
+                                '<td>$' + Number(p.unit_price).toLocaleString() + '</td>' +
+                                '<td><button type="button" class="btn-del-part" data-id="' + p.id + '">Delete</button></td>' +
+                                '</tr>'
+                            );
+                        })
+                        .join('');
+
+                    var users = overview && overview.users ? overview.users : [];
+                    usersBody.innerHTML = users
+                        .map(function (u) {
+                            return (
+                                '<tr>' +
+                                '<td>#' + u.id + '</td>' +
+                                '<td>' + escapeHtml(u.name) + '</td>' +
+                                '<td>' + escapeHtml(u.email) + '</td>' +
+                                '<td>' + escapeHtml(u.company || '-') + '</td>' +
+                                '<td><span class="demo-role ' + (u.role === 'admin' ? 'badge-admin' : 'badge-customer') + '">' + escapeHtml(u.role) + '</span></td>' +
+                                '<td><small>' + escapeHtml(u.created_at) + '</small></td>' +
+                                '</tr>'
+                            );
+                        })
+                        .join('');
+                });
+            }
+
+            statusFilter.addEventListener('change', renderQuotes);
+
+            quotesBody.addEventListener('change', function (e) {
+                var sel = e.target.closest('.status-select');
+                if (!sel) return;
+                var id = sel.getAttribute('data-quote-id');
+                fetch('/api/quotes/' + id, {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'same-origin',
+                    body: JSON.stringify({ status: sel.value }),
+                }).then(loadAllData);
+            });
+
+            quotesBody.addEventListener('click', function (e) {
+                var btn = e.target.closest('.btn-del-quote');
+                if (!btn) return;
+                fetch('/api/quotes/' + btn.getAttribute('data-id'), {
+                    method: 'DELETE',
+                    credentials: 'same-origin',
+                }).then(loadAllData);
+            });
+
+            partsBody.addEventListener('click', function (e) {
+                var btn = e.target.closest('.btn-del-part');
+                if (!btn) return;
+                fetch('/api/parts/' + btn.getAttribute('data-id'), {
+                    method: 'DELETE',
+                    credentials: 'same-origin',
+                }).then(loadAllData);
+            });
+
+            addPartForm.addEventListener('submit', function (e) {
+                e.preventDefault();
+                partFormStatus.className = 'form-status';
+                var payload = Object.fromEntries(new FormData(addPartForm).entries());
+                fetch('/api/parts', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'same-origin',
+                    body: JSON.stringify(payload),
+                })
+                    .then(function (res) {
+                        return res.json().then(function (b) {
+                            if (!res.ok) throw new Error(b.error || 'Failed to add part');
+                            return b;
+                        });
+                    })
+                    .then(function () {
+                        addPartForm.reset();
+                        partFormStatus.textContent = 'Part added to database.';
+                        partFormStatus.classList.add('is-ok');
+                        loadAllData();
+                    })
+                    .catch(function (err) {
+                        partFormStatus.textContent = err.message;
+                        partFormStatus.classList.add('is-error');
+                    });
+            });
+
+            window.maAeroAuth.ready.then(function (user) {
+                if (!user || user.role !== 'admin') {
+                    gate.classList.remove('hidden');
+                    panel.classList.add('hidden');
+                    return;
+                }
+                gate.classList.add('hidden');
+                panel.classList.remove('hidden');
+                loadAllData();
+            });
+        })();
+    </script>
+</body>
+
+</html>

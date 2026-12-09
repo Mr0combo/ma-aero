@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Quotes | MA AERO</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/png" href="logos/MA AERO logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+
+<body class="about-page portal-page">
+
+    <section class="about-hero portal-hero portal-hero-compact">
+        <video class="hero-bg-video" autoplay muted loop playsinline>
+            <source src="videos/fly.mp4" type="video/mp4">
+        </video>
+
+        <nav>
+            <a href="index.html" class="logo-link">
+                <img src="logos/MA AERO logo.png" alt="logo">
+            </a>
+
+            <div class="nav-links" id="navLinks">
+                <i class="fa fa-times" onclick="closeMenu()"></i>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="parts.html">Parts</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+
+            <i class="fa fa-bars" onclick="openMenu()"></i>
+        </nav>
+
+        <div class="about-hero-inner">
+            <h1>MY QUOTE REQUESTS</h1>
+        </div>
+    </section>
+
+    <section class="portal-section">
+        <div class="portal-container">
+            <div id="customerGate" class="empty-state hidden">
+                Please <a href="login.html">sign in</a> to track your quote history, or <a href="contact.html">submit a guest quote</a>.
+            </div>
+
+            <div id="customerPanel" class="admin-panel-box hidden">
+                <div class="panel-header">
+                    <h2 id="customerWelcome">Your Quotes</h2>
+                    <a href="contact.html" class="part-quote-btn">New Quote Request</a>
+                </div>
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Part #</th>
+                                <th>Description</th>
+                                <th>Type</th>
+                                <th>Qty</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody id="myQuotesBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+     <!-- Site Footer -->
+    <footer class="site-footer" id="contact">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <div class="footer-logo">
+                    <img src="logos/MA AERO logo.png" alt="MA AERO">
+                </div>
+
+                <hr class="footer-divider">
+
+                <div class="footer-certifications">
+                    <svg class="cert-badge" viewBox="0 0 110 115" xmlns="http://www.w3.org/2000/svg" aria-label="ISO 9001:2015">
+                        <g fill="none" stroke="#00529B" stroke-width="2">
+                            <circle cx="55" cy="46" r="38" />
+                            <ellipse cx="55" cy="46" rx="22" ry="38" />
+                            <ellipse cx="55" cy="46" rx="10" ry="38" />
+                            <line x1="17" y1="46" x2="93" y2="46" />
+                            <path d="M 22 28 Q 55 36 88 28" />
+                            <path d="M 22 64 Q 55 56 88 64" />
+                        </g>
+                        <rect x="8" y="31" width="94" height="30" fill="#B8C4CC" />
+                        <text x="55" y="54" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="27" fill="#00529B" letter-spacing="1">ISO</text>
+                        <text x="55" y="106" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" fill="#00529B" letter-spacing="0.5">9001:2015</text>
+                    </svg>
+
+                    <svg class="cert-badge" viewBox="0 0 120 95" xmlns="http://www.w3.org/2000/svg" aria-label="ILS">
+                        <g fill="none" stroke="#008FD5" stroke-width="1.8">
+                            <circle cx="38" cy="24" r="14" />
+                            <ellipse cx="38" cy="24" rx="7" ry="14" />
+                            <line x1="24" y1="24" x2="52" y2="24" />
+                            <path d="M 26 17 Q 38 20 50 17" />
+                            <path d="M 26 31 Q 38 28 50 31" />
+                        </g>
+                        <text x="16" y="82" font-family="Arial Black, Arial, sans-serif" font-style="italic" font-weight="900" font-size="46" fill="#008FD5" letter-spacing="-2">ILS</text>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="footer-links-wrapper">
+                <div class="footer-col">
+                    <a href="index.html">Home</a>
+                    <a href="about.html">About Us</a>
+                    <a href="services.html">Services</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+
+                <div class="footer-col">
+                    <a href="terms.html">Terms and conditions</a>
+                    <a href="terms.html#part-ii">Exchange &amp; Purchase Terms</a>
+                    <a href="terms.html#attachment-a">Certificates &amp; Traceability</a>
+                    <a href="#eula">End user agreement</a>
+                </div>
+
+                <div class="footer-col">
+                    <a href="https://facebook.com" target="_blank" rel="noopener">Facebook</a>
+                    <a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a>
+                    <a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a>
+                </div>
+
+                <div class="footer-col footer-contact">
+                    <p>Tel. +1 (305) 345-5858</p>
+                    <p>MA AERO CO.</p>
+                    <p>1012 Pine Drive</p>
+                    <p>Pompano Beach, FL 33060</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 MA AERO CO.</p>
+        </div>
+    </footer>
+
+    <script src="script2.js"></script>
+    <script src="auth-nav.js"></script>
+    <script>
+        (function () {
+            var gate = document.getElementById('customerGate');
+            var panel = document.getElementById('customerPanel');
+            var tbody = document.getElementById('myQuotesBody');
+            var welcome = document.getElementById('customerWelcome');
+
+            function escapeHtml(str) {
+                return String(str == null ? '' : str)
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;');
+            }
+
+            window.maAeroAuth.ready.then(function (user) {
+                if (!user) {
+                    gate.classList.remove('hidden');
+                    return;
+                }
+                panel.classList.remove('hidden');
+                welcome.textContent = 'Quotes for ' + user.name + (user.company ? ' (' + user.company + ')' : '');
+
+                fetch('/api/my-quotes', { credentials: 'same-origin' })
+                    .then(function (r) { return r.json(); })
+                    .then(function (rows) {
+                        if (!rows.length) {
+                            tbody.innerHTML = '<tr><td colspan="7">No quotes yet. Submit your first request on the Contact page.</td></tr>';
+                            return;
+                        }
+                        tbody.innerHTML = rows
+                            .map(function (q) {
+                                return (
+                                    '<tr>' +
+                                    '<td>#' + q.id + '</td>' +
+                                    '<td><strong>' + escapeHtml(q.part_number) + '</strong></td>' +
+                                    '<td>' + escapeHtml(q.part_description || '-') + '</td>' +
+                                    '<td>' + escapeHtml(q.request_type) + '</td>' +
+                                    '<td>' + Number(q.quantity) + '</td>' +
+                                    '<td><span class="status-pill status-' + escapeHtml(q.status) + '">' + escapeHtml(q.status) + '</span></td>' +
+                                    '<td><small>' + escapeHtml(q.created_at) + '</small></td>' +
+                                    '</tr>'
+                                );
+                            })
+                            .join('');
+                    });
+            });
+        })();
+    </script>
+</body>
+
+</html>

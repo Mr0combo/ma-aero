@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parts Catalog | MA AERO</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/png" href="logos/MA AERO logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+
+<body class="about-page portal-page">
+
+    <section class="about-hero portal-hero">
+        <video class="hero-bg-video" autoplay muted loop playsinline>
+            <source src="videos/prepare.mp4" type="video/mp4">
+        </video>
+
+        <nav>
+            <a href="index.html" class="logo-link">
+                <img src="logos/MA AERO logo.png" alt="logo">
+            </a>
+
+            <div class="nav-links" id="navLinks">
+                <i class="fa fa-times" onclick="closeMenu()"></i>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="parts.html" class="active-link">Parts</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+
+            <i class="fa fa-bars" onclick="openMenu()"></i>
+        </nav>
+
+        <div class="about-hero-inner">
+            <h1>LIVE AVIATION PARTS INVENTORY<br>READY FOR IMMEDIATE DISPATCH</h1>
+        </div>
+    </section>
+
+    <section class="portal-section">
+        <div class="portal-container">
+            <p class="catalog-intro">
+                With our constantly updated inventory database, finding the parts you need is faster and easier than ever. With increasing line items in stock, sourced through outright purchases and trusted partnerships, we&rsquo;re your go-to destination for aviation components.
+            </p>
+            <div class="catalog-toolbar">
+                <div class="catalog-search-box">
+                    <i class="fa fa-search"></i>
+                    <input type="text" id="partsSearch" placeholder="Search by Part Number or Description (e.g. APU, 3800702-1)">
+                </div>
+
+                <div class="catalog-filters" id="categoryFilters">
+                    <button type="button" class="filter-pill active" data-cat="All">All</button>
+                    <button type="button" class="filter-pill" data-cat="APU">APU</button>
+                    <button type="button" class="filter-pill" data-cat="Engine">Engine</button>
+                    <button type="button" class="filter-pill" data-cat="Avionics">Avionics</button>
+                    <button type="button" class="filter-pill" data-cat="Landing Gear">Landing Gear</button>
+                    <button type="button" class="filter-pill" data-cat="Hydraulics">Hydraulics</button>
+                </div>
+            </div>
+
+            <p class="catalog-count" id="catalogCount">Loading parts from database...</p>
+
+            <div class="parts-grid" id="partsGrid"></div>
+        </div>
+    </section>
+
+     <!-- Site Footer -->
+    <footer class="site-footer" id="contact">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <div class="footer-logo">
+                    <img src="logos/MA AERO logo.png" alt="MA AERO">
+                </div>
+
+                <hr class="footer-divider">
+
+                <div class="footer-certifications">
+                    <svg class="cert-badge" viewBox="0 0 110 115" xmlns="http://www.w3.org/2000/svg" aria-label="ISO 9001:2015">
+                        <g fill="none" stroke="#00529B" stroke-width="2">
+                            <circle cx="55" cy="46" r="38" />
+                            <ellipse cx="55" cy="46" rx="22" ry="38" />
+                            <ellipse cx="55" cy="46" rx="10" ry="38" />
+                            <line x1="17" y1="46" x2="93" y2="46" />
+                            <path d="M 22 28 Q 55 36 88 28" />
+                            <path d="M 22 64 Q 55 56 88 64" />
+                        </g>
+                        <rect x="8" y="31" width="94" height="30" fill="#B8C4CC" />
+                        <text x="55" y="54" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="27" fill="#00529B" letter-spacing="1">ISO</text>
+                        <text x="55" y="106" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" fill="#00529B" letter-spacing="0.5">9001:2015</text>
+                    </svg>
+
+                    <svg class="cert-badge" viewBox="0 0 120 95" xmlns="http://www.w3.org/2000/svg" aria-label="ILS">
+                        <g fill="none" stroke="#008FD5" stroke-width="1.8">
+                            <circle cx="38" cy="24" r="14" />
+                            <ellipse cx="38" cy="24" rx="7" ry="14" />
+                            <line x1="24" y1="24" x2="52" y2="24" />
+                            <path d="M 26 17 Q 38 20 50 17" />
+                            <path d="M 26 31 Q 38 28 50 31" />
+                        </g>
+                        <text x="16" y="82" font-family="Arial Black, Arial, sans-serif" font-style="italic" font-weight="900" font-size="46" fill="#008FD5" letter-spacing="-2">ILS</text>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="footer-links-wrapper">
+                <div class="footer-col">
+                    <a href="index.html">Home</a>
+                    <a href="about.html">About Us</a>
+                    <a href="services.html">Services</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+
+                <div class="footer-col">
+                    <a href="terms.html">Terms and conditions</a>
+                    <a href="terms.html#part-ii">Exchange &amp; Purchase Terms</a>
+                    <a href="terms.html#attachment-a">Certificates &amp; Traceability</a>
+                    <a href="#eula">End user agreement</a>
+                </div>
+
+                <div class="footer-col">
+                    <a href="https://facebook.com" target="_blank" rel="noopener">Facebook</a>
+                    <a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a>
+                    <a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a>
+                </div>
+
+                <div class="footer-col footer-contact">
+                    <p>Tel. +1 (305) 345-5858</p>
+                    <p>MA AERO CO.</p>
+                    <p>1012 Pine Drive</p>
+                    <p>Pompano Beach, FL 33060</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 MA AERO CO.</p>
+        </div>
+    </footer>
+
+    <script src="script2.js"></script>
+    <script src="auth-nav.js"></script>
+    <script>
+        (function () {
+            var searchInput = document.getElementById('partsSearch');
+            var filtersEl = document.getElementById('categoryFilters');
+            var gridEl = document.getElementById('partsGrid');
+            var countEl = document.getElementById('catalogCount');
+            var activeCategory = 'All';
+
+            function escapeHtml(str) {
+                return String(str)
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;');
+            }
+
+            function loadParts() {
+                var q = encodeURIComponent(searchInput.value.trim());
+                var cat = encodeURIComponent(activeCategory);
+
+                fetch('/api/parts?q=' + q + '&category=' + cat)
+                    .then(function (res) {
+                        return res.json();
+                    })
+                    .then(function (parts) {
+                        countEl.textContent = parts.length + ' part' + (parts.length === 1 ? '' : 's') + ' found in database';
+                        if (!parts.length) {
+                            gridEl.innerHTML =
+                                '<div class="empty-state">No matching parts found. You can still <a href="contact.html">request any custom part number here</a>.</div>';
+                            return;
+                        }
+
+                        gridEl.innerHTML = parts
+                            .map(function (p) {
+                                var quoteUrl =
+                                    'contact.html?pn=' +
+                                    encodeURIComponent(p.part_number) +
+                                    '&desc=' +
+                                    encodeURIComponent(p.description);
+                                return (
+                                    '<article class="part-card">' +
+                                    '<div class="part-card-top">' +
+                                    '<span class="part-cat">' +
+                                    escapeHtml(p.category) +
+                                    '</span>' +
+                                    '<span class="part-cond">' +
+                                    escapeHtml(p.condition) +
+                                    '</span>' +
+                                    '</div>' +
+                                    '<h3 class="part-pn">' +
+                                    escapeHtml(p.part_number) +
+                                    '</h3>' +
+                                    '<p class="part-desc">' +
+                                    escapeHtml(p.description) +
+                                    '</p>' +
+                                    '<div class="part-meta">' +
+                                    '<span><strong>Stock:</strong> ' +
+                                    Number(p.stock_qty) +
+                                    '</span>' +
+                                    '<span><strong>Ref Price:</strong> $' +
+                                    Number(p.unit_price).toLocaleString() +
+                                    '</span>' +
+                                    '</div>' +
+                                    '<a href="' +
+                                    quoteUrl +
+                                    '" class="part-quote-btn">Request Quote</a>' +
+                                    '</article>'
+                                );
+                            })
+                            .join('');
+                    })
+                    .catch(function () {
+                        countEl.textContent = 'Could not load parts catalog.';
+                    });
+            }
+
+            filtersEl.addEventListener('click', function (e) {
+                var btn = e.target.closest('.filter-pill');
+                if (!btn) return;
+                filtersEl.querySelectorAll('.filter-pill').forEach(function (b) {
+                    b.classList.remove('active');
+                });
+                btn.classList.add('active');
+                activeCategory = btn.getAttribute('data-cat');
+                loadParts();
+            });
+
+            var debounce;
+            searchInput.addEventListener('input', function () {
+                clearTimeout(debounce);
+                debounce = setTimeout(loadParts, 200);
+            });
+
+            loadParts();
+        })();
+    </script>
+</body>
+
+</html>

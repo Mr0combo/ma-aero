@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | MA AERO</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/png" href="logos/MA AERO logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+
+<body class="about-page portal-page">
+
+    <section class="about-hero portal-hero">
+        <video class="hero-bg-video" autoplay muted loop playsinline>
+            <source src="videos/skyfly.mp4" type="video/mp4">
+        </video>
+
+        <nav>
+            <a href="index.html" class="logo-link">
+                <img src="logos/MA AERO logo.png" alt="logo">
+            </a>
+
+            <div class="nav-links" id="navLinks">
+                <i class="fa fa-times" onclick="closeMenu()"></i>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="parts.html">Parts</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+
+            <i class="fa fa-bars" onclick="openMenu()"></i>
+        </nav>
+
+        <div class="about-hero-inner">
+            <h1>ACCOUNT PORTAL<br>SIGN IN OR CONTINUE AS GUEST</h1>
+        </div>
+    </section>
+
+    <section class="portal-section">
+        <div class="auth-wrapper">
+            <div class="auth-card">
+                <div class="auth-tabs">
+                    <button type="button" class="auth-tab active" id="tabLogin">Sign In</button>
+                    <button type="button" class="auth-tab" id="tabRegister">Create Account</button>
+                </div>
+
+                <!-- Sign In Form -->
+                <form id="loginForm" class="auth-form">
+                    <h2>Welcome back</h2>
+                    <p class="form-sub">Login is optional for browsing. Sign in to view your quotes or access the Admin dashboard.</p>
+
+                    <div class="field">
+                        <label for="login-email">Email *</label>
+                        <input type="email" id="login-email" name="email" autocomplete="email" required>
+                    </div>
+                    <div class="field">
+                        <label for="login-password">Password *</label>
+                        <input type="password" id="login-password" name="password" autocomplete="current-password" required>
+                    </div>
+
+                    <button type="submit" class="form-submit">Sign In</button>
+                    <p class="form-status" id="loginStatus" role="status" aria-live="polite"></p>
+                </form>
+
+                <!-- Register Form -->
+                <form id="registerForm" class="auth-form hidden">
+                    <h2>Create Customer Account</h2>
+                    <p class="form-sub">Save and track your aircraft spare-part quote requests.</p>
+
+                    <div class="form-row">
+                        <div class="field">
+                            <label for="reg-name">Full Name *</label>
+                            <input type="text" id="reg-name" name="name" required>
+                        </div>
+                        <div class="field">
+                            <label for="reg-company">Company</label>
+                            <input type="text" id="reg-company" name="company">
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="reg-email">Email *</label>
+                        <input type="email" id="reg-email" name="email" required>
+                    </div>
+                    <div class="field">
+                        <label for="reg-password">Password (min 6 characters) *</label>
+                        <input type="password" id="reg-password" name="password" minlength="6" required>
+                    </div>
+
+                    <button type="submit" class="form-submit">Create Account</button>
+                    <p class="form-status" id="registerStatus" role="status" aria-live="polite"></p>
+                </form>
+
+                <div class="auth-guest-row">
+                    <a href="index.html" class="guest-link">&larr; Continue browsing as Guest</a>
+                </div>
+            </div>
+
+            <aside class="demo-accounts-card">
+                <h3>Test Accounts</h3>
+                <p>Use these pre-seeded database accounts for testing or live demos:</p>
+
+                <div class="demo-account-box">
+                    <span class="demo-role badge-admin">Admin</span>
+                    <p><strong>Email:</strong> admin@ma-aero.com</p>
+                    <p><strong>Password:</strong> Admin@123</p>
+                    <button type="button" class="demo-fill-btn" data-email="admin@ma-aero.com" data-pass="Admin@123">
+                        Fill Admin Credentials
+                    </button>
+                </div>
+
+                <div class="demo-account-box">
+                    <span class="demo-role badge-customer">Customer</span>
+                    <p><strong>Email:</strong> customer@ma-aero.com</p>
+                    <p><strong>Password:</strong> Customer@123</p>
+                    <button type="button" class="demo-fill-btn" data-email="customer@ma-aero.com" data-pass="Customer@123">
+                        Fill Customer Credentials
+                    </button>
+                </div>
+            </aside>
+        </div>
+    </section>
+
+     <!-- Site Footer -->
+    <footer class="site-footer" id="contact">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <div class="footer-logo">
+                    <img src="logos/MA AERO logo.png" alt="MA AERO">
+                </div>
+
+                <hr class="footer-divider">
+
+                <div class="footer-certifications">
+                    <svg class="cert-badge" viewBox="0 0 110 115" xmlns="http://www.w3.org/2000/svg" aria-label="ISO 9001:2015">
+                        <g fill="none" stroke="#00529B" stroke-width="2">
+                            <circle cx="55" cy="46" r="38" />
+                            <ellipse cx="55" cy="46" rx="22" ry="38" />
+                            <ellipse cx="55" cy="46" rx="10" ry="38" />
+                            <line x1="17" y1="46" x2="93" y2="46" />
+                            <path d="M 22 28 Q 55 36 88 28" />
+                            <path d="M 22 64 Q 55 56 88 64" />
+                        </g>
+                        <rect x="8" y="31" width="94" height="30" fill="#B8C4CC" />
+                        <text x="55" y="54" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="27" fill="#00529B" letter-spacing="1">ISO</text>
+                        <text x="55" y="106" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" fill="#00529B" letter-spacing="0.5">9001:2015</text>
+                    </svg>
+
+                    <svg class="cert-badge" viewBox="0 0 120 95" xmlns="http://www.w3.org/2000/svg" aria-label="ILS">
+                        <g fill="none" stroke="#008FD5" stroke-width="1.8">
+                            <circle cx="38" cy="24" r="14" />
+                            <ellipse cx="38" cy="24" rx="7" ry="14" />
+                            <line x1="24" y1="24" x2="52" y2="24" />
+                            <path d="M 26 17 Q 38 20 50 17" />
+                            <path d="M 26 31 Q 38 28 50 31" />
+                        </g>
+                        <text x="16" y="82" font-family="Arial Black, Arial, sans-serif" font-style="italic" font-weight="900" font-size="46" fill="#008FD5" letter-spacing="-2">ILS</text>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="footer-links-wrapper">
+                <div class="footer-col">
+                    <a href="index.html">Home</a>
+                    <a href="about.html">About Us</a>
+                    <a href="services.html">Services</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+
+                <div class="footer-col">
+                    <a href="terms.html">Terms and conditions</a>
+                    <a href="terms.html#part-ii">Exchange &amp; Purchase Terms</a>
+                    <a href="terms.html#attachment-a">Certificates &amp; Traceability</a>
+                    <a href="#eula">End user agreement</a>
+                </div>
+
+                <div class="footer-col">
+                    <a href="https://facebook.com" target="_blank" rel="noopener">Facebook</a>
+                    <a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a>
+                    <a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a>
+                </div>
+
+                <div class="footer-col footer-contact">
+                    <p>Tel. +1 (305) 345-5858</p>
+                    <p>MA AERO CO.</p>
+                    <p>1012 Pine Drive</p>
+                    <p>Pompano Beach, FL 33060</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 MA AERO CO.</p>
+        </div>
+    </footer>
+
+    <script src="script2.js"></script>
+    <script src="auth-nav.js"></script>
+    <script>
+        (function () {
+            var tabLogin = document.getElementById('tabLogin');
+            var tabRegister = document.getElementById('tabRegister');
+            var loginForm = document.getElementById('loginForm');
+            var registerForm = document.getElementById('registerForm');
+            var loginStatus = document.getElementById('loginStatus');
+            var registerStatus = document.getElementById('registerStatus');
+
+            function showLogin() {
+                tabLogin.classList.add('active');
+                tabRegister.classList.remove('active');
+                loginForm.classList.remove('hidden');
+                registerForm.classList.add('hidden');
+            }
+
+            function showRegister() {
+                tabRegister.classList.add('active');
+                tabLogin.classList.remove('active');
+                registerForm.classList.remove('hidden');
+                loginForm.classList.add('hidden');
+            }
+
+            tabLogin.addEventListener('click', showLogin);
+            tabRegister.addEventListener('click', showRegister);
+
+            document.querySelectorAll('.demo-fill-btn').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    showLogin();
+                    document.getElementById('login-email').value = btn.getAttribute('data-email');
+                    document.getElementById('login-password').value = btn.getAttribute('data-pass');
+                });
+            });
+
+            loginForm.addEventListener('submit', function (e) {
+                e.preventDefault();
+                loginStatus.className = 'form-status';
+                loginStatus.textContent = 'Signing in...';
+
+                var payload = Object.fromEntries(new FormData(loginForm).entries());
+                fetch('/api/auth/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'same-origin',
+                    body: JSON.stringify(payload)
+                })
+                    .then(function (res) {
+                        return res.json().then(function (body) {
+                            if (!res.ok) throw new Error(body.error || 'Login failed');
+                            return body;
+                        });
+                    })
+                    .then(function (data) {
+                        window.location.href = data.user.role === 'admin' ? 'admin.html' : 'my-quotes.html';
+                    })
+                    .catch(function (err) {
+                        loginStatus.textContent = err.message;
+                        loginStatus.classList.add('is-error');
+                    });
+            });
+
+            registerForm.addEventListener('submit', function (e) {
+                e.preventDefault();
+                registerStatus.className = 'form-status';
+                registerStatus.textContent = 'Creating account...';
+
+                var payload = Object.fromEntries(new FormData(registerForm).entries());
+                fetch('/api/auth/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'same-origin',
+                    body: JSON.stringify(payload)
+                })
+                    .then(function (res) {
+                        return res.json().then(function (body) {
+                            if (!res.ok) throw new Error(body.error || 'Registration failed');
+                            return body;
+                        });
+                    })
+                    .then(function () {
+                        window.location.href = 'my-quotes.html';
+                    })
+                    .catch(function (err) {
+                        registerStatus.textContent = err.message;
+                        registerStatus.classList.add('is-error');
+                    });
+            });
+        })();
+    </script>
+</body>
+
+</html>
